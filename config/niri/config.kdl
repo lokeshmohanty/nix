@@ -400,7 +400,7 @@ binds {
     Mod+Return { spawn "kitty" "--single-instance"; }
     Mod+B { spawn "firefox"; }
     Mod+E { spawn "nautilus"; }
-    Mod+I { spawn "~/.config/niri/my-bookmark" "list"; }
+    Mod+I { spawn "neovide"; }
     Mod+M { spawn-sh "ecr"; }
     Mod+O { spawn "~/.config/niri/my-commands"; }
     Mod+S { spawn-sh "kitten quick-access-terminal"; }
@@ -643,7 +643,11 @@ binds {
     //
     // The allow-inhibiting=false property can be applied to other binds as well,
     // which ensures niri always processes them, even when an inhibitor is active.
-    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+    //
+    // Passthrough mode for wayvnc/VNC sessions: while the inhibitor is on, niri
+    // ignores all other binds and every keypress goes to the focused window
+    // (the VNC viewer). Press Mod+Delete again to return to normal.
+    Mod+Delete allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 }
 // ===================================
 

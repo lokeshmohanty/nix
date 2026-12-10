@@ -9,6 +9,7 @@
   config = lib.mkIf config.modules.editor.enable {
     home.packages = [
       self.packages.${pkgs.stdenv.hostPlatform.system}.nvim
+      pkgs.neovide
     ];
     home.sessionVariables.EDITOR = "vi";
     home.activation.nvim = lib.mkAfter ''
