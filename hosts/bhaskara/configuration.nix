@@ -94,23 +94,8 @@
     ];
   };
 
-  fileSystems."/mnt/ssd" = {
-    device = "/dev/disk/by-uuid/42d7f20a-42b0-4153-aa91-b05394443e8c";
-    fsType = "ext4";
-    options = [
-      "x-systemd.automount"
-      "noauto"
-      "x-systemd.idle-timeout=60"
-      "x-systemd.mount-timeout=10"
-      "nofail"
-      "rw"
-      "relatime"
-      "errors=remount-ro"
-    ];
-  };
-
   # = loginctl enable-linger lokesh: keep the user manager (and rootless
-  # Podman) running after logout/reboot so /mnt/hdd2/Servers compose stacks
+  # Podman) running after logout/reboot so /mnt/hdd/Servers compose stacks
   # auto-start via podman-restart.service.
   users.users.lokesh.linger = true;
 
