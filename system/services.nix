@@ -11,7 +11,8 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
+    # JACK clients: launch via `pw-jack <app>` (from pkgs.pipewire.jack) rather
+    # than the deprecated `jack.enable`, which leaks a global LD_LIBRARY_PATH.
     wireplumber.enable = true;
     wireplumber.configPackages = [
       (pkgs.writeTextDir "share/wireplumber/main.lua.d/51-hdmi-fix.lua" ''

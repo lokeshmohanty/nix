@@ -1,0 +1,4 @@
+# Neovide config. Keep startup-message-capture off: when enabled Neovide
+# advertises ext_cmdline/ext_messages during startup, which makes noice.nvim
+# refuse to manage the cmdline/messages (noice health error).
+startup-message-capture = false

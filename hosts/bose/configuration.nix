@@ -11,7 +11,7 @@
     enable = true;
     libraries = with pkgs; [
       expat
-      libz
+      zlib
       coreutils
       binutils
       libgcc

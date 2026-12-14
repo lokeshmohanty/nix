@@ -37,6 +37,7 @@ in
             "${config.xdg.configHome}/mango" = "${cfg}/mango";
             "${config.xdg.configHome}/noctalia" = "${cfg}/noctalia";
             "${config.xdg.configHome}/inkscape" = "${cfg}/inkscape";
+            "${config.xdg.configHome}/neovide" = "${cfg}/neovide";
           }}
         ''
       );

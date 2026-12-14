@@ -1,0 +1,23 @@
+--- a/pdf_viewer/main_widget.cpp
++++ b/pdf_viewer/main_widget.cpp
+@@ -1746,8 +1746,18 @@
+             }
+ 
+             if (!opengl_widget->get_overview_page()) {
+-                float current_offset = main_document_view->get_offset_y();
+-                main_document_view->set_offset_y(current_offset + smooth_scroll_speed * secs);
++                if (main_document_view->is_two_page_mode()) {
++                    // Two-page mode lays each page pair out side-by-side in
++                    // virtual space, while absolute offsets stack pages
++                    // vertically. Round-tripping through absolute offsets
++                    // snaps the view back to the current pair when a page
++                    // boundary is crossed, so advance in virtual space.
++                    main_document_view->move_virtual(0, smooth_scroll_speed * secs);
++                }
++                else {
++                    float current_offset = main_document_view->get_offset_y();
++                    main_document_view->set_offset_y(current_offset + smooth_scroll_speed * secs);
++                }
+             }
+             else {
+                 OverviewState state = opengl_widget->get_overview_page().value();

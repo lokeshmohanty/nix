@@ -67,8 +67,11 @@
       "effortLevel": "medium"
     }
   },
+  "dialogExpiry": "never",
   "tui": "fullscreen",
   "theme": "auto",
+  "switchModelsOnFlag": true,
   "agentPushNotifEnabled": true,
-  "skipAutoPermissionPrompt": true
+  "skipAutoPermissionPrompt": true,
+  "crossSessionInbound": "accept"
 }

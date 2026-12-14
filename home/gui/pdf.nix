@@ -1,6 +1,14 @@
+{ pkgs, ... }:
 {
   programs.sioyek = {
     enable = true;
+
+    # Upstream bug: with smooth scrolling enabled, two-page mode snaps back to
+    # the current pair when a page boundary is crossed. Advance in virtual
+    # space there instead of round-tripping through absolute offsets.
+    package = pkgs.sioyek.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [ ../../pkgs/sioyek/two-page-smooth-scroll.patch ];
+    });
 
     # Written to ~/.config/sioyek/keys_user.config (overrides/extras on top of
     # sioyek's built-in keys). Full command list: pdf_viewer/keys.config upstream.
